@@ -42,7 +42,7 @@ pipeline {
                             set -eu
                             scp -o StrictHostKeyChecking=accept-new target/java-jenkins-aws.jar ec2-user@"$EC2_HOST":/home/ec2-user/app.jar
                             ssh -o StrictHostKeyChecking=accept-new ec2-user@"$EC2_HOST" '
-                                pkill -f "java -jar /home/ec2-user/app.jar" || true
+                                pkill -f "[j]ava -jar /home/ec2-user/app.jar" || true
                                 nohup java -jar /home/ec2-user/app.jar > /home/ec2-user/app.log 2>&1 < /dev/null &
                             '
                         '''
